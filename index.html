@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgendaFácil | Sistema de Agendamento</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">A</div>
+      <div><strong>AgendaFácil</strong><small>PAINEL DE GESTÃO</small></div>
+    </div>
+    <nav aria-label="Navegação principal">
+      <button class="nav-link active" data-page="dashboard"><span>▦</span> Visão geral</button>
+      <button class="nav-link" data-page="appointments"><span>▣</span> Agendamentos</button>
+      <button class="nav-link" data-page="clients"><span>♙</span> Clientes</button>
+      <button class="nav-link" data-page="services"><span>◇</span> Serviços</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="help-card"><strong>Organize seu dia</strong><p>Gerencie clientes, serviços e horários em um só lugar.</p></div>
+      <small>AgendaFácil • Projeto Integrador</small>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><p class="eyebrow">PAINEL DE CONTROLE</p><h1 id="page-title">Visão geral</h1></div>
+      <div class="top-actions"><span id="today-label"></span><button class="primary-btn" id="top-new-appointment">＋ Novo agendamento</button></div>
+    </header>
+
+    <section class="page active" id="dashboard-page">
+      <div class="welcome">
+        <div><p class="eyebrow light">BEM-VINDO AO AGENDAFÁCIL</p><h2>Seu atendimento, mais organizado.</h2><p>Acompanhe os compromissos e mantenha tudo em ordem.</p></div>
+        <div class="welcome-mark">A</div>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon purple">▣</span><p>Total de agendamentos</p><strong id="stat-total">0</strong><small>Registros cadastrados</small></article>
+        <article class="stat-card"><span class="stat-icon green">✓</span><p>Confirmados</p><strong id="stat-confirmed">0</strong><small>Agendamentos ativos</small></article>
+        <article class="stat-card"><span class="stat-icon orange">◷</span><p>Para hoje</p><strong id="stat-today">0</strong><small>Compromissos do dia</small></article>
+        <article class="stat-card"><span class="stat-icon blue">♙</span><p>Clientes</p><strong id="stat-clients">0</strong><small>Clientes cadastrados</small></article>
+      </div>
+      <div class="content-card">
+        <div class="section-heading"><div><h3>Próximos agendamentos</h3><p>Confira os atendimentos programados.</p></div><button class="text-btn" data-go="appointments">Ver todos →</button></div>
+        <div class="table-wrap"><table><thead><tr><th>CLIENTE</th><th>SERVIÇO</th><th>DATA</th><th>HORÁRIO</th><th>STATUS</th></tr></thead><tbody id="dashboard-list"></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="page" id="appointments-page">
+      <div class="page-intro"><div><h2>Agendamentos</h2><p>Cadastre e acompanhe os horários dos atendimentos.</p></div><button class="primary-btn" id="new-appointment">＋ Novo agendamento</button></div>
+      <div class="content-card">
+        <div class="toolbar"><input id="appointment-search" class="search-input" type="search" placeholder="Buscar por cliente ou serviço..."><select id="status-filter"><option value="all">Todos os status</option><option value="Confirmado">Confirmado</option><option value="Pendente">Pendente</option><option value="Cancelado">Cancelado</option></select></div>
+        <div class="table-wrap"><table><thead><tr><th>CLIENTE</th><th>SERVIÇO</th><th>DATA</th><th>HORÁRIO</th><th>STATUS</th><th>AÇÕES</th></tr></thead><tbody id="appointments-list"></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="page" id="clients-page">
+      <div class="page-intro"><div><h2>Clientes</h2><p>Mantenha os dados dos clientes organizados.</p></div><button class="primary-btn" id="new-client">＋ Novo cliente</button></div>
+      <div class="content-card"><div class="toolbar"><input id="client-search" class="search-input" type="search" placeholder="Buscar cliente por nome ou telefone..."></div>
+        <div class="table-wrap"><table><thead><tr><th>NOME</th><th>E-MAIL</th><th>TELEFONE</th><th>AÇÕES</th></tr></thead><tbody id="clients-list"></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="page" id="services-page">
+      <div class="page-intro"><div><h2>Serviços</h2><p>Cadastre os serviços oferecidos pelo estabelecimento.</p></div><button class="primary-btn" id="new-service">＋ Novo serviço</button></div>
+      <div class="service-grid" id="services-list"></div>
+    </section>
+    <footer>AgendaFácil • Sistema demonstrativo de agendamento online</footer>
+  </main>
+
+  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head"><div><p class="eyebrow">CADASTRO</p><h2 id="modal-title">Novo registro</h2></div><button class="icon-btn" id="close-modal" aria-label="Fechar">×</button></div>
+      <form id="modal-form"><div id="modal-fields" class="form-grid"></div><p class="form-error" id="form-error"></p><div class="modal-actions"><button type="button" class="secondary-btn" id="cancel-modal">Cancelar</button><button type="submit" class="primary-btn">Salvar</button></div></form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
